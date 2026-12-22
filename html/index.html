@@ -1,0 +1,468 @@
+<!-- FILE: html/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pause Menu</title>
+
+  <!-- live theme (resource may be missing, the page works fine without it) -->
+  <script src="nui://baasha_theme/theme.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700&family=Poppins:wght@300;400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- dark see-through overlay, darkest on the left -->
+    <div class="scrim" id="scrim"></div>
+    <div class="ambient" aria-hidden="true"></div>
+    <div class="texture" aria-hidden="true"></div>
+
+    <div class="shell">
+      <!-- ============================== SIDEBAR ============================== -->
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <img class="brand-logo" id="brand-logo" src="img/logo.png" data-bb-logo alt="" />
+          <div class="brand-text">
+            <div class="brand-name" data-bb-server-name>My City RP</div>
+            <div class="brand-sub">Pause Menu</div>
+          </div>
+        </div>
+
+        <nav class="nav" id="nav" aria-label="Pause menu">
+          <button class="nav-item is-active" type="button" data-tab="overview">
+            <i class="fas fa-home"></i>
+            <span>Overview</span>
+          </button>
+          <button class="nav-item" type="button" data-tab="map">
+            <i class="fas fa-map"></i>
+            <span>Map</span>
+          </button>
+          <button class="nav-item" type="button" data-tab="character">
+            <i class="fas fa-user"></i>
+            <span>Character</span>
+          </button>
+          <button class="nav-item" type="button" data-tab="settings">
+            <i class="fas fa-cog"></i>
+            <span>Settings</span>
+          </button>
+          <button class="nav-item" type="button" data-tab="keybinds">
+            <i class="fas fa-keyboard"></i>
+            <span>Keybinds</span>
+          </button>
+          <button class="nav-item" type="button" data-tab="rules">
+            <i class="fas fa-scroll"></i>
+            <span>Rules</span>
+          </button>
+          <button class="nav-item" type="button" data-tab="community">
+            <i class="fas fa-users"></i>
+            <span>Community</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-foot">
+          <button class="nav-item nav-disconnect" type="button" id="disconnect-btn">
+            <i class="fas fa-power-off"></i>
+            <span>Disconnect</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- ============================== MAIN ============================== -->
+      <main class="main">
+        <header class="topbar">
+          <div class="headline-wrap">
+            <span class="headline-bar" aria-hidden="true"></span>
+            <div class="headline-copy">
+              <h1 class="headline" id="headline">Take a breather.</h1>
+              <p class="subline" id="subline">Your story continues when you return.</p>
+            </div>
+          </div>
+
+          <div class="top-right">
+            <div class="server-badge"><span data-bb-server-name>My City RP</span></div>
+            <div class="online">
+              <span class="online-dot" aria-hidden="true"></span>
+              <span class="online-count" id="online-count">-- / --</span>
+              <span class="online-label">Online</span>
+            </div>
+          </div>
+        </header>
+
+        <section class="stage" id="stage">
+          <!-- ------------------------------ OVERVIEW ------------------------------ -->
+          <div class="tab is-active" data-panel="overview">
+            <div class="overview">
+              <article class="card map-card map-card--overview">
+                <div class="map-canvas" id="map-overview">
+                  <span class="map-pattern" aria-hidden="true"></span>
+                  <img class="map-photo" id="map-photo" src="img/map.webp" alt="" />
+                </div>
+                <span class="map-tint" aria-hidden="true"></span>
+                <span class="map-frame" aria-hidden="true"></span>
+                <span class="map-pin" id="pin-overview" aria-hidden="true">
+                  <span class="pin-ring"></span>
+                  <span class="pin-ring pin-ring--late"></span>
+                  <span class="pin-core"></span>
+                </span>
+
+                <div class="map-top">
+                  <h2 class="card-title">Los Santos</h2>
+                  <div class="map-loc">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span id="location-overview">--</span>
+                  </div>
+                </div>
+
+                <button class="btn-map" type="button" id="open-map">
+                  <span>Open map</span>
+                  <i class="fas fa-arrow-right"></i>
+                </button>
+              </article>
+
+              <article class="card player-card">
+                <div class="portrait" id="portrait">
+                  <img class="portrait-img" id="portrait-img" alt="" />
+                  <div class="portrait-fallback">
+                    <span class="portrait-circle" id="portrait-initials">--</span>
+                  </div>
+                  <span class="portrait-fade" aria-hidden="true"></span>
+                </div>
+
+                <div class="player-body">
+                  <span class="eyebrow">Welcome back</span>
+                  <h2 class="player-name" id="player-name">--</h2>
+                  <div class="player-id">Citizen ID <span id="player-citizen">--</span></div>
+
+                  <div class="player-badges">
+                    <span class="badge">
+                      <i class="fas fa-briefcase"></i>
+                      <span id="player-job">--</span>
+                    </span>
+                    <span class="badge badge--ghost">
+                      <i class="fas fa-star"></i>
+                      <span id="player-grade">--</span>
+                    </span>
+                    <span class="duty" id="player-duty">
+                      <span class="duty-dot" aria-hidden="true"></span>
+                      <span id="player-duty-label">--</span>
+                    </span>
+                  </div>
+                </div>
+
+                <span class="card-mark" id="player-mark" aria-hidden="true"></span>
+
+                <div class="player-stats">
+                  <div class="pstat">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <span class="pstat-copy">
+                      <span class="pstat-label">Cash</span>
+                      <span class="pstat-value" id="cash">--</span>
+                    </span>
+                  </div>
+                  <div class="pstat">
+                    <i class="fas fa-university"></i>
+                    <span class="pstat-copy">
+                      <span class="pstat-label">Bank</span>
+                      <span class="pstat-value" id="bank">--</span>
+                    </span>
+                  </div>
+                  <div class="pstat">
+                    <i class="fas fa-clock"></i>
+                    <span class="pstat-copy">
+                      <span class="pstat-label">Playtime</span>
+                      <span class="pstat-value" id="playtime">--</span>
+                    </span>
+                  </div>
+                </div>
+              </article>
+
+              <div class="mini-row">
+                <button class="card mini-card" type="button" id="updates-card">
+                  <span class="mini-icon"><i class="fas fa-bullhorn"></i></span>
+                  <span class="mini-copy">
+                    <span class="mini-title">Server updates</span>
+                    <span class="mini-text" id="news-teaser">--</span>
+                  </span>
+                  <i class="fas fa-arrow-right mini-arrow" aria-hidden="true"></i>
+                </button>
+
+                <button class="card mini-card" type="button" id="community-card">
+                  <span class="mini-icon"><i class="fas fa-users"></i></span>
+                  <span class="mini-copy">
+                    <span class="mini-title">Community</span>
+                    <span class="mini-text">Stay connected.</span>
+                  </span>
+                  <i class="fas fa-arrow-right mini-arrow" aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <div class="card status-row">
+                <span class="status-item">
+                  <i class="fas fa-shield-alt"></i>
+                  <span class="status-label">Police</span>
+                  <span class="status-value" id="st-police">--</span>
+                </span>
+                <span class="status-item">
+                  <i class="fas fa-ambulance"></i>
+                  <span class="status-label">EMS</span>
+                  <span class="status-value" id="st-ems">--</span>
+                </span>
+                <span class="status-item">
+                  <i class="fas fa-id-badge"></i>
+                  <span class="status-label">Your ID</span>
+                  <span class="status-value" id="st-id">--</span>
+                </span>
+                <span class="status-item">
+                  <i class="fas fa-hourglass-half"></i>
+                  <span class="status-label">Game time</span>
+                  <span class="status-value" id="st-gametime">--:--</span>
+                </span>
+                <span class="status-item status-item--push">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  <span class="status-label">Real time</span>
+                  <span class="status-value" id="st-realtime">--:--</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ------------------------------ MAP ------------------------------ -->
+          <div class="tab" data-panel="map">
+            <div class="map-tab">
+              <article class="card map-card map-card--full">
+                <div class="map-canvas map-canvas--full" id="map-full">
+                  <span class="map-pattern" aria-hidden="true"></span>
+                  <img class="map-photo" id="map-photo-full" src="img/map.webp" alt="" />
+                </div>
+                <span class="map-tint" aria-hidden="true"></span>
+                <span class="map-frame" aria-hidden="true"></span>
+                <span class="map-pin" id="pin-full" aria-hidden="true">
+                  <span class="pin-ring"></span>
+                  <span class="pin-ring pin-ring--late"></span>
+                  <span class="pin-core"></span>
+                </span>
+
+                <div class="map-top">
+                  <h2 class="card-title">Los Santos</h2>
+                  <div class="map-loc">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span id="location-full">--</span>
+                  </div>
+                </div>
+
+                <div class="map-foot">
+                  <button class="btn-map btn-map--accent" type="button" id="open-full-map">
+                    <span>Open full map</span>
+                    <i class="fas fa-arrow-right"></i>
+                  </button>
+                  <span class="map-hint">The game map opens on top of the city.</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- ---------------------------- CHARACTER ---------------------------- -->
+          <div class="tab" data-panel="character">
+            <div class="char-wrap">
+              <article class="card character-card">
+                <div class="char-portrait" id="char-portrait">
+                  <img class="portrait-img" id="char-portrait-img" alt="" />
+                  <div class="portrait-fallback">
+                    <span class="portrait-circle" id="char-initials">--</span>
+                  </div>
+                  <span class="portrait-fade" aria-hidden="true"></span>
+                </div>
+
+                <div class="char-body">
+                  <div class="char-head">
+                    <span class="eyebrow">Citizen record</span>
+                    <span class="char-stamp">Los Santos</span>
+                  </div>
+
+                  <h2 class="char-name" id="char-name">--</h2>
+
+                  <div class="char-grid">
+                    <div class="char-field">
+                      <span class="char-label"><i class="fas fa-id-card"></i>Citizen ID</span>
+                      <span class="char-value" id="char-citizen">--</span>
+                    </div>
+                    <div class="char-field">
+                      <span class="char-label"><i class="fas fa-phone-alt"></i>Phone</span>
+                      <span class="char-value" id="char-phone">--</span>
+                    </div>
+                    <div class="char-field">
+                      <span class="char-label"><i class="fas fa-hashtag"></i>Server ID</span>
+                      <span class="char-value" id="char-serverid">--</span>
+                    </div>
+                    <div class="char-field">
+                      <span class="char-label"><i class="fas fa-briefcase"></i>Job</span>
+                      <span class="char-value" id="char-job">--</span>
+                    </div>
+                    <div class="char-field">
+                      <span class="char-label"><i class="fas fa-star"></i>Grade</span>
+                      <span class="char-value" id="char-grade">--</span>
+                    </div>
+                    <div class="char-field">
+                      <span class="char-label"><i class="fas fa-user-clock"></i>Duty</span>
+                      <span class="duty" id="char-duty">
+                        <span class="duty-dot" aria-hidden="true"></span>
+                        <span id="char-duty-label">--</span>
+                      </span>
+                    </div>
+                    <div class="char-field char-field--wide" id="char-gang-row">
+                      <span class="char-label"><i class="fas fa-skull-crossbones"></i>Gang</span>
+                      <span class="char-value" id="char-gang">--</span>
+                    </div>
+                  </div>
+
+                  <span class="card-mark" id="char-mark" aria-hidden="true"></span>
+
+                  <div class="char-foot">
+                    <span class="char-line" aria-hidden="true"></span>
+                    <span class="char-foot-text">Authorised citizen — <span data-bb-server-name>My City RP</span></span>
+                    <span class="char-line" aria-hidden="true"></span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- ---------------------------- SETTINGS ---------------------------- -->
+          <div class="tab" data-panel="settings">
+            <div class="settings-grid">
+              <button class="card big-setting" type="button" data-call="settings">
+                <span class="setting-icon"><i class="fas fa-sliders-h"></i></span>
+                <span class="setting-copy">
+                  <span class="setting-kicker">Game</span>
+                  <span class="setting-title">Game settings</span>
+                  <span class="setting-text">Resolution, graphics, audio and full control mapping.</span>
+                </span>
+                <span class="setting-arrow"><i class="fas fa-arrow-right"></i></span>
+              </button>
+
+              <button class="card big-setting" type="button" data-call="hudsettings">
+                <span class="setting-icon"><i class="fas fa-desktop"></i></span>
+                <span class="setting-copy">
+                  <span class="setting-kicker">Interface</span>
+                  <span class="setting-title">HUD settings</span>
+                  <span class="setting-text">Move, scale and toggle the city HUD elements.</span>
+                </span>
+                <span class="setting-arrow"><i class="fas fa-arrow-right"></i></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ---------------------------- KEYBINDS ---------------------------- -->
+          <div class="tab" data-panel="keybinds">
+            <article class="card list-card keybinds-card">
+              <div class="list-head">
+                <h2 class="card-title">Keybinds</h2>
+                <span class="list-tag">Controls</span>
+              </div>
+              <div class="keybinds" id="keybinds-list"></div>
+            </article>
+          </div>
+
+          <!-- ------------------------------ RULES ------------------------------ -->
+          <div class="tab" data-panel="rules">
+            <article class="card list-card rules-card">
+              <div class="list-head">
+                <h2 class="card-title">City rules</h2>
+                <span class="list-tag">Read before playing</span>
+              </div>
+              <div class="accordion" id="rules-list"></div>
+            </article>
+          </div>
+
+          <!-- ---------------------------- COMMUNITY ---------------------------- -->
+          <div class="tab" data-panel="community">
+            <div class="community-grid">
+              <article class="card discord-card">
+                <span class="discord-icon"><i class="fab fa-discord"></i></span>
+                <h2 class="card-title">Discord</h2>
+                <p class="discord-text">Events, announcements, support and the whole city in one place.</p>
+
+                <div class="discord-link-box">
+                  <span class="discord-link" id="discord-link"></span>
+                </div>
+
+                <button class="btn-copy" type="button" id="discord-copy">
+                  <i class="fas fa-copy"></i>
+                  <span id="discord-copy-label">Copy invite</span>
+                </button>
+              </article>
+
+              <article class="card news-card">
+                <div class="list-head">
+                  <h2 class="card-title">City news</h2>
+                  <span class="list-tag">Latest</span>
+                </div>
+                <div class="news-list" id="news-list"></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <footer class="actions">
+          <button class="btn-resume" type="button" id="resume-btn">
+            <i class="fas fa-undo-alt"></i>
+            <span>Resume game</span>
+          </button>
+          <button class="btn-secondary" type="button" id="footer-settings">
+            <i class="fas fa-cog"></i>
+            <span>Settings</span>
+          </button>
+        </footer>
+
+        <div class="hints">
+          <span class="hint"><kbd>ESC</kbd><span>Back to game</span></span>
+          <span class="hint-sep" aria-hidden="true"></span>
+          <span class="hint"><kbd>ENTER</kbd><span>Select</span></span>
+        </div>
+      </main>
+    </div>
+
+    <!-- ============================ DISCONNECT POPUP ============================ -->
+    <div class="modal" id="popup-disconnect" role="dialog" aria-modal="true" aria-labelledby="disconnect-title">
+      <div class="modal-card">
+        <div class="modal-head">
+          <span class="modal-icon"><i class="fas fa-power-off"></i></span>
+          <div class="modal-titles">
+            <span class="modal-kicker">Disconnect</span>
+            <h3 class="modal-title" id="disconnect-title">Leave the city?</h3>
+          </div>
+          <button class="modal-close" type="button" data-close aria-label="Close">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <p class="confirm-text">
+            Are you sure you want to leave
+            <strong class="server-name" data-bb-server-name>My City RP</strong>?
+          </p>
+          <p class="confirm-sub">Your character stays safe. You can come back whenever you want.</p>
+        </div>
+
+        <div class="modal-foot">
+          <button class="btn-quiet" type="button" id="disconnect-cancel">Cancel</button>
+          <button class="btn-danger" type="button" id="disconnect-yes">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Yes, disconnect</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- clipboard buffer for CEF -->
+    <textarea class="copy-buffer" id="copy-buffer" readonly="readonly" tabindex="-1" aria-hidden="true"></textarea>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
